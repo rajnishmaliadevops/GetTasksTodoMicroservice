@@ -1,0 +1,23 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-get-task
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: todo-get-task
+  template:
+    metadata:
+      labels:
+        app: todo-get-task
+    spec:
+      containers:
+      - name: todo-get-task
+        image: acrdevtodoapp20250910.azurecr.io/todo-get-task:v1
+        ports:
+        - containerPort: 8000
+        env: 
+        - name: CONNECTION_STRING
+          value: "Driver={ODBC Driver 18 for SQL Server};Server=tcp:sql-dev-todoapp0910.database.windows.net,1433;Database=sqldb-dev-todoapp;Uid=sqladminuser;Pwd=P@ssword1234;Encrypt=yes;TrustServerCertificate=no;Connection Timeout=30;"
+          
